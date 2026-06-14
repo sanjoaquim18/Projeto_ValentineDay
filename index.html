@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Dia dos Namorados</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <section id="tela-inicial" class="step active">
+        <div class="card panel">
+            <h1>Projeto Dia dos Namorados</h1>
+            <p class="subtitle">Sistema em desenvolvimento desde 24 de Novembro de 2024</p>
+            <button onclick="irPara('tela-inicial', 'tela-auth')" class="btn-primary">Iniciar Testes</button>
+        </div>
+    </section>
+
+    <section id="tela-auth" class="step">
+        <div class="card panel">
+            <h2>Autenticação de Usuária</h2>
+            <p>Por favor, insira suas credenciais de acesso (Seu primeiro nome):</p>
+            <input type="text" id="nome-usuaria" placeholder="Digite seu nome..." autocomplete="off">
+            <p id="auth-msg" class="sys-msg"></p>
+            <button onclick="verificarNome()" class="btn-primary">Autenticar</button>
+        </div>
+    </section>
+
+    <section id="tela-etapa1" class="step">
+        <div class="card panel">
+            <h2>Validação de Segurança</h2>
+            <p>Quem é o programador mais bonito?</p>
+            <div class="options">
+                <button onclick="validarEtapa1()" class="btn-option">Sandro</button>
+                <button onclick="validarEtapa1()" class="btn-option">Sandro</button>
+                <button onclick="validarEtapa1()" class="btn-option">Sandro</button>
+                <button onclick="validarEtapa1()" class="btn-option">Resultado ainda em análise, mas provavelmente Sandro</button>
+            </div>
+            <p id="etapa1-msg" class="sys-msg success hidden">Resposta validada com sucesso.</p>
+            <button id="btn-next1" onclick="irPara('tela-etapa1', 'tela-etapa2')" class="btn-primary hidden mt-1">Continuar</button>
+        </div>
+    </section>
+
+    <section id="tela-etapa2" class="step">
+        <div class="card panel">
+            <h2>Características Detectadas</h2>
+            <p>Analisando perfil da usuária...</p>
+            
+            <div class="progress-container">
+                <span class="progress-label">Fé</span>
+                <div class="progress-bar"><div class="fill" style="width: 100%;">100%</div></div>
+            </div>
+            <div class="progress-container">
+                <span class="progress-label">Perseverança</span>
+                <div class="progress-bar"><div class="fill" style="width: 100%;">100%</div></div>
+            </div>
+            <div class="progress-container">
+                <span class="progress-label">Carinho</span>
+                <div class="progress-bar"><div class="fill" style="width: 100%;">100%</div></div>
+            </div>
+            <div class="progress-container">
+                <span class="progress-label">Paciência</span>
+                <div class="progress-bar"><div class="fill" style="width: 100%; background-color: var(--gold);">999%</div></div>
+            </div>
+            <div class="progress-container">
+                <span class="progress-label">Beleza</span>
+                <div class="progress-bar error-bar"><div class="fill error" style="width: 100%;">ERRO — valor excede o limite do sistema</div></div>
+            </div>
+
+            <button onclick="iniciarMinijogo()" class="btn-primary mt-2">Continuar</button>
+        </div>
+    </section>
+
+    <section id="tela-etapa3" class="step">
+        <div class="card panel minigame-panel">
+            <h2>Calibração de Afeto</h2>
+            <p>Clique em todos os corações espalhados pelo sistema para continuar.</p>
+            <p>Restantes: <span id="contador-coracoes">5</span></p>
+            <div id="area-jogo"></div>
+            <p id="msg-conquista" class="sys-msg success hidden">Conquista desbloqueada: Dona do meu coração.</p>
+            <button id="btn-next3" onclick="irPara('tela-etapa3', 'tela-etapa4')" class="btn-primary hidden mt-1">Avançar</button>
+        </div>
+    </section>
+
+    <section id="tela-etapa4" class="step">
+        <div class="card panel">
+            <h2>Histórico do Projeto</h2>
+            <ul class="timeline">
+                <li>[LOG] Primeira conversa iniciada.</li>
+                <li>[LOG] Primeiras risadas registradas.</li>
+                <li>[LOG] Primeiras orações compartilhadas.</li>
+                <li>[LOG] Sonho de construir uma família adicionado ao sistema.</li>
+                <li class="highlight">[SYS] Projeto continua em desenvolvimento...</li>
+            </ul>
+            <button onclick="irPara('tela-etapa4', 'tela-etapa5')" class="btn-primary mt-2">Próximo Teste</button>
+        </div>
+    </section>
+
+    <section id="tela-etapa5" class="step">
+        <div class="card panel" id="quiz-q1">
+            <h2>Testes Finais (1/2)</h2>
+            <p>Qual destas coisas me faz feliz?</p>
+            <div class="options">
+                <button onclick="erroQuiz('q1-msg')" class="btn-option">Riqueza</button>
+                <button onclick="erroQuiz('q1-msg')" class="btn-option">Fama</button>
+                <button onclick="acertoQuiz1()" class="btn-option">Você</button>
+            </div>
+            <p id="q1-msg" class="sys-msg error hidden">Resposta incorreta. Tente novamente!</p>
+        </div>
+
+        <div class="card panel hidden" id="quiz-q2">
+            <h2>Testes Finais (2/2)</h2>
+            <p>O que mais desejo para nós?</p>
+            <div class="options">
+                <button onclick="erroQuiz('q2-msg')" class="btn-option">Luxo</button>
+                <button onclick="erroQuiz('q2-msg')" class="btn-option">Perfeição</button>
+                <button onclick="acertoQuiz2()" class="btn-option">Construirmos nossa vida juntos com Deus</button>
+            </div>
+            <p id="q2-msg" class="sys-msg error hidden">Resposta incorreta. Tente novamente!</p>
+        </div>
+    </section>
+
+    <section id="tela-final" class="step">
+        <div class="card elegant-card">
+            <h2 class="title-final">Resultado dos Testes</h2>
+            
+            <div class="stats-box">
+                <p><strong>Nome do Projeto:</strong> Sandro & Carol</p>
+                <p><strong>Status:</strong> Em Desenvolvimento</p>
+                <p><strong>Fundação:</strong> Jesus Cristo</p>
+                <p><strong>Objetivo:</strong> Matrimônio</p>
+                <p><strong>Probabilidade de Eu Continuar Te Amando:</strong> 100%</p>
+            </div>
+
+            <div class="love-letter">
+                <p>Dengo,</p>
+                <p>Enquanto fazia tantos planos para o futuro, percebi uma coisa simples:</p>
+                <p>A melhor parte de todos eles sempre foi você. Estar acompanhado por você sempre foi o melhor presente que Deus pôde me dar.</p>
+                <p>Não sei exatamente como serão os próximos anos.<br>
+                Se serão corridos.<br>
+                Se serão difíceis.<br>
+                Ou se exigirão mais paciência do que imaginamos.</p>
+                <p>Mas sei que vale a pena esperar, trabalhar e lutar por aquilo que Deus sonhou para nós.</p>
+                <p>Obrigado por caminhar comigo. Saiba reiteradamente,</p>
+                <p>Eu te amo.</p>
+                <p class="signature">— De: Seu programador favorito e admirador nada secreto❤️‍🩹</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="animation.js"></script>
+</body>
+</html>

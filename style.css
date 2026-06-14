@@ -1,0 +1,274 @@
+/* Variáveis de Cores (Azul-claro, Branco e Dourado) */
+:root {
+    --bg-color: #E8F0F8;
+    --card-bg: #FFFFFF;
+    --primary: #8FB8DE;
+    --primary-hover: #7AA8D0;
+    --gold: #D4AF37;
+    --text-dark: #2C3E50;
+    --text-light: #596A7A;
+    --error: #E74C3C;
+    --success: #27AE60;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Telas / Steps */
+.step {
+    display: none;
+    width: 100%;
+    padding: 20px;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.step.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Cartões (Painel do Software) */
+.card {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    padding: 30px;
+    text-align: center;
+    border-top: 5px solid var(--primary);
+    position: relative;
+    z-index: 10;
+}
+
+.card h1, .card h2 {
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.card p {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Botões */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* Inputs */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 16px;
+    text-align: center;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 5px rgba(143, 184, 222, 0.5);
+}
+
+/* Mensagens do Sistema */
+.sys-msg {
+    font-size: 14px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+.sys-msg.error { color: var(--error); }
+.sys-msg.success { color: var(--success); }
+
+/* Opções de Múltipla Escolha */
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-option {
+    background-color: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.btn-option:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* Barras de Progresso */
+.progress-container {
+    margin-bottom: 15px;
+    text-align: left;
+}
+.progress-label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+}
+.progress-bar {
+    background: #E0E0E0;
+    border-radius: 20px;
+    height: 20px;
+    overflow: hidden;
+}
+.fill {
+    background-color: var(--primary);
+    height: 100%;
+    color: white;
+    font-size: 12px;
+    text-align: center;
+    line-height: 20px;
+    border-radius: 20px;
+    animation: loadBar 2s ease-out forwards;
+    width: 0; /* Inicia zerado para a animação */
+}
+.fill.error {
+    background-color: var(--error);
+    font-size: 10px;
+}
+
+/* Timeline / Histórico */
+.timeline {
+    text-align: left;
+    list-style: none;
+    font-family: monospace;
+    background: #f4f7f6;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 3px solid var(--gold);
+}
+.timeline li { margin-bottom: 10px; font-size: 13px; }
+.timeline .highlight { color: var(--gold); font-weight: bold; }
+
+/* Minijogo Corações */
+#area-jogo {
+    position: relative;
+    height: 150px;
+    background: #f9f9f9;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+.heart-click {
+    position: absolute;
+    font-size: 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s;
+}
+.heart-click:active { transform: scale(1.5); }
+
+/* Cartão Final Elegante */
+.elegant-card {
+    border-top: none;
+    border: 2px solid var(--gold);
+    background: #fffdf9;
+}
+.title-final {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 28px;
+}
+.stats-box {
+    text-align: left;
+    background: #fbf8f1;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+.love-letter {
+    font-family: 'Playfair Display', serif;
+    text-align: justify;
+    line-height: 1.8;
+}
+.love-letter p {
+    color: var(--text-dark);
+}
+.signature {
+    text-align: right;
+    font-style: italic;
+    color: var(--gold) !important;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Efeito Neve de Corações */
+.falling-heart {
+    position: fixed;
+    top: -10vh;
+    font-size: 20px;
+    color: #ff4d4d;
+    opacity: 0.7;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+/* Animações e Utilidades */
+.mt-1 { margin-top: 10px; }
+.mt-2 { margin-top: 20px; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes loadBar {
+    from { width: 0%; }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
