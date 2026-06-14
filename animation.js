@@ -9,7 +9,7 @@ function verificarNome() {
     const nome = document.getElementById('nome-usuaria').value.trim().toLowerCase();
     const msg = document.getElementById('auth-msg');
 
-    if (nome === 'carol') {
+    if (nome === 'Carol' || nome === 'carol' || nome === 'Ana Carolina' || nome === 'ana carolina') {
         msg.textContent = "Usuária autenticada com sucesso.";
         msg.className = "sys-msg success";
         msg.classList.remove('hidden');
@@ -18,7 +18,9 @@ function verificarNome() {
         setTimeout(() => {
             irPara('tela-auth', 'tela-etapa1');
         }, 1500);
-    } else {
+    }
+    
+    else {
         msg.textContent = "Usuária reconhecida, mas há fortes indícios de que você não seja a Carol.";
         msg.className = "sys-msg error";
         msg.classList.remove('hidden');
